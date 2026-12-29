@@ -12,6 +12,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Konverter"
 cp Info.plist "$APP/Contents/Info.plist"
+[ -f AppIcon.icns ] && cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 echo "→ Кладу ffmpeg внутрь приложения (для работы без интернета)…"
 FF="$APP/Contents/Resources/ffmpeg"

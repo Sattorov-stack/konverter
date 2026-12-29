@@ -38,6 +38,9 @@ struct MenuContent: View {
             NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
             raiseLater()
         }
+        Button("Инструкция…") {
+            KonverterGuideController.shared.show()
+        }
         Text("Тащи файл и нажми кнопку: появится колесо")
         Divider()
         Button("Выйти") { NSApp.terminate(nil) }
@@ -70,6 +73,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         folderWatcher?.start()
         NSApp.servicesProvider = services
         NSUpdateDynamicServices()
+        KonverterGuideController.shared.showIfFirstLaunch()
     }
 
     // закрыл окно, а колесо при перетаскивании продолжает работать
